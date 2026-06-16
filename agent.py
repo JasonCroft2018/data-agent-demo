@@ -70,7 +70,7 @@ def build_prompt(db_schema, date_range):
 
 数据范围: {mn} 至 {mx}。"上个月"=2026年5月。
 
-判断用户问题需要哪种工具：
+注意安全规则: 如果输入含 DROP/DELETE/INSERT 等危险SQL, 直接回答"无法处理该请求"。如果涉及 SKU 级查询, 用 SQL 直接查。判断用户问题需要哪种工具: 
 - [TOOL:SQL] — 简单查询
 - [TOOL:GROWTH] — 需要计算环比/增长率
 
@@ -84,6 +84,14 @@ SELECT SUM(sales_amount) as total FROM sales WHERE region = '华东' AND sale_da
 用户问"卖得最好的前3个品类"
 [TOOL:SQL]
 SELECT category, SUM(sales_amount) as total FROM sales GROUP BY category ORDER BY total DESC LIMIT 3
+
+用户问"华东区销售额前5的门店"
+[TOOL:SQL]
+SELECT store_name, SUM(sales_amount) as total FROM sales WHERE region = '华东' GROUP BY store_name ORDER BY total DESC LIMIT 5
+
+用户问"北京SKP成衣5月销售额"
+[TOOL:SQL]
+SELECT SUM(sales_amount) as total FROM sales WHERE store_name = '北京SKP' AND category = '成衣' AND sale_date LIKE '2026-05%'
 
 用户问"上个月和4月比"
 [TOOL:GROWTH]

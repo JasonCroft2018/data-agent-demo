@@ -27,3 +27,8 @@ venv/
 # 日志
 *.log
 /tmp/
+# 评测产出
+evaluation/report.json
+evaluation/real_report.json
+evaluation/__pycache__/
+mcp_servers/__pycache__/

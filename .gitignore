@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.so
+
+# 数据文件（需手动生成）
+data/*.db
+data/*.csv
+data/*.xlsx
+
+# 环境
+.env
+.venv/
+venv/
+
+# macOS
+.DS_Store
+*/.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# 日志
+*.log
+/tmp/
